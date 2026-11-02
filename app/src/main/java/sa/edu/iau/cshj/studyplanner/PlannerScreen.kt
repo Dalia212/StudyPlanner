@@ -14,8 +14,9 @@ import sa.edu.iau.cshj.studyplanner.ui.theme.StudyPlannerTheme
 // P1.3: State Class
 data class PlannerUiState(
     val studentName: String = "Dalia Aldosari",
-    val totalTasks: Int = 7,
-    val completedTasks: Int = 0
+    val tasks: List<String> = listOf("Lab 4 Report", "Study for Midterm", "Finish Lab 5"),
+    val completedTasks: Int = 0,
+    val totalTasks: Int = 3
 )
 
 // P1.4: Stateless Composable
@@ -23,6 +24,7 @@ data class PlannerUiState(
 fun PlannerHomeScreen(
     uiState: PlannerUiState,
     onCompleteTask: () -> Unit,
+    onTaskClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -53,6 +55,13 @@ fun PlannerHomeScreen(
         ) {
             Text("Complete a Task")
         }
+        Spacer(modifier = Modifier.height(32.dp))
+        Text("My Tasks:", fontWeight = FontWeight.Bold)
+        uiState.tasks.forEach { task ->
+            Button(onClick = { onTaskClick(task) }) {
+                Text(task)
+            }
+        }
     }
 }
 
@@ -63,7 +72,8 @@ fun PlannerHomeScreenPreviewEmpty() {
     StudyPlannerTheme {
         PlannerHomeScreen(
             uiState = PlannerUiState(completedTasks = 0),
-            onCompleteTask = {}
+            onCompleteTask = {},
+            onTaskClick =  {}
         )
     }
 }
@@ -75,7 +85,8 @@ fun PlannerHomeScreenPreviewProgress() {
     StudyPlannerTheme {
         PlannerHomeScreen(
             uiState = PlannerUiState(completedTasks = 3),
-            onCompleteTask = {}
+            onCompleteTask = {},
+            onTaskClick =  {}
         )
     }
 }

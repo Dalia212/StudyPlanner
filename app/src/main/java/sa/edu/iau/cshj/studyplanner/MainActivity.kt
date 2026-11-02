@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import sa.edu.iau.cshj.studyplanner.ui.theme.StudyPlannerTheme
+import sa.edu.iau.cshj.studyplanner.navigation.StudyPlannerApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,16 +24,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             StudyPlannerTheme {
-                var uiState by remember { mutableStateOf(PlannerUiState()) }
-
-                PlannerHomeScreen(
-                    uiState = uiState,
-                    onCompleteTask = {
-                        if (uiState.completedTasks < uiState.totalTasks) {
-                            uiState = uiState.copy(completedTasks = uiState.completedTasks + 1)
-                        }
-                    }
-                )
+                StudyPlannerApp()
             }
         }
     }
